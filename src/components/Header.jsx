@@ -1,5 +1,6 @@
 import { useRef } from 'react'
 import { useNavigate } from 'react-router-dom'
+import logo from '../assets/voltaki_logo.png'
 
 function scrollToBikes(e) {
   e.preventDefault()
@@ -37,7 +38,7 @@ export default function Header() {
           onClick={handleLogoClick}
           className="flex items-center gap-3 cursor-pointer select-none"
         >
-          <img src="/images/voltaki_logo.png" alt="Voltaki E-Bikes Corfu" className="h-10 w-10 object-contain" />
+          <img src={logo} alt="Voltaki E-Bikes Corfu" className="h-10 w-10 object-contain" />
           <span className="text-xl sm:text-2xl font-bold tracking-wide">
             <span className="text-white">VOLTAKI</span>{' '}
             <span className="text-orange-500">E-BIKES</span>{' '}
