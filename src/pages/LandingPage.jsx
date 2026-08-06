@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Header from '../components/Header'
 import { fetchBikeTypes } from '../lib/api'
+import OwnersSection from '../components/OwnersSection'
+import DeliverySection from '../components/DeliverySection'
 
 const TRUST_BADGES = [
   { title: 'Local Corfu Experts', desc: 'Family-run, based right here on the island.' },
@@ -26,7 +28,7 @@ export default function LandingPage() {
     <div className="min-h-screen bg-white">
       <Header />
 
-      {/* HERO — black, matches header, orange glow accents */}
+      {/* HERO */}
       <section className="relative bg-black text-white overflow-hidden">
         <div
           className="absolute inset-0 opacity-40"
@@ -56,7 +58,7 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* TRUST STRIP — white, breaks up the black */}
+      {/* TRUST STRIP */}
       <section className="bg-white py-10 border-b border-gray-200">
         <div className="max-w-6xl mx-auto px-6 grid grid-cols-2 sm:grid-cols-4 gap-6">
           {TRUST_BADGES.map((badge) => (
@@ -71,7 +73,7 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* BIKE GRID — white background, cards pop with black text + orange accents */}
+      {/* BIKE GRID */}
       <main id="bikes" className="bg-white">
         <div className="max-w-6xl mx-auto px-6 py-16">
           <div className="text-center mb-12">
@@ -116,8 +118,9 @@ export default function LandingPage() {
           </div>
         </div>
       </main>
+      
+      <OwnersSection />
 
-      {/* WHY CHOOSE US — black again, for rhythm */}
       <section className="bg-black text-white py-16">
         <div className="max-w-6xl mx-auto px-6 text-center">
           <h2 className="text-3xl font-bold">
@@ -130,7 +133,9 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* FOOTER — black/orange, matches header */}
+      <DeliverySection />
+
+      {/* FOOTER — */}
       <footer className="bg-black border-t border-orange-500/20 py-8">
         <div className="max-w-6xl mx-auto px-6 text-center text-gray-400 text-sm">
           <p>
