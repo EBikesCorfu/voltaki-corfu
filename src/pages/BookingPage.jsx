@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
 import Header from '../components/Header'
-import { fetchBikeType, fetchBikeTypes, createBooking } from '../lib/api'
+import { fetchBikeType, fetchBikeTypes, createBooking, fetchBikeAvailability } from '../lib/api'
 import NotFoundPage from './NotFoundPage'
 
 function calculatePrice(pricingRules, days) {
@@ -57,6 +57,23 @@ export default function BookingPage() {
   const [submitting, setSubmitting] = useState(false)
   const [submitError, setSubmitError] = useState(null)
   const [confirmation, setConfirmation] = useState(null)
+
+  const [availableToday, setAvailableToday] = useState(null) // null = not checked yet
+
+  useEffect(() => {
+    if (!bike) {
+      setAvailableToday(null)
+      return
+    }
+    const days = startDate && endDate ? daysBetween(startDate, endDate) : 0
+    if (days <= 0) {
+      setAvailableToday(null)
+      return
+    }
+    fetchBikeAvailability(bike.id, startDate, endDate)
+      .then((data) => setAvailableToday(data.available))
+      .catch(() => setAvailableToday(null))
+  }, [bike, startDate, endDate])
 
   useEffect(() => {
     fetchBikeType(bikeTypeId)
@@ -220,7 +237,7 @@ export default function BookingPage() {
                     {[...bike.pricing_rules]
                       .sort((a, b) => a.day_number - b.day_number)
                       .map((rule) => (
-                        <tr key={rule.day_number} className="border-t border-gray-200">
+                        <tr key={rule.day_number} className="border-t border-orange-200">
                           <td className="px-3 py-2 text-black">{rule.day_number} day{rule.day_number > 1 ? 's' : ''}</td>
                           <td className="px-3 py-2 text-right text-orange-600 font-semibold">€{Number(rule.total_price).toFixed(2)}</td>
                         </tr>
@@ -272,11 +289,15 @@ export default function BookingPage() {
             <label className="block mb-4">
               <span className="text-sm text-orange-400">Quantity — {bike.name}</span>
               <input
-                type="number" min={1} max={bike.total_quantity} value={quantity}
-                onChange={(e) => setQuantity(Math.max(1, Math.min(bike.total_quantity, Number(e.target.value))))}
+                type="number" min={1} max={availableToday ?? bike.total_quantity} value={quantity}
+                onChange={(e) => setQuantity(Math.max(1, Math.min(availableToday ?? bike.total_quantity, Number(e.target.value))))}
                 className="mt-1 w-full bg-neutral-900 border border-orange-700 rounded px-3 py-2 text-white focus:border-orange-500 focus:outline-none"
               />
-              <span className="text-xs text-orange-400/70">Up to {bike.total_quantity} available</span>
+              <span className="text-xs text-orange-400/70">
+                {validDates
+                  ? `${availableToday ?? '...'} available for these dates`
+                  : `Up to ${bike.total_quantity} in our fleet — select dates to check availability`}
+              </span>
             </label>
 
             {/* Extra bike types added to this order */}

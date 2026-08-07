@@ -158,3 +158,9 @@ export async function adminAddBookingLine(token, reservationRef, payload) {
   if (!res.ok) throw new Error(extractErrorMessage(data))
   return data
 }
+
+export async function fetchBikeAvailability(bikeTypeId, startDate, endDate) {
+  const res = await fetch(`${API_URL}/bike-types/${bikeTypeId}/availability?start_date=${startDate}&end_date=${endDate}`)
+  if (!res.ok) throw new Error('Failed to check availability')
+  return res.json()
+}
