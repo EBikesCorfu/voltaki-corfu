@@ -135,7 +135,7 @@ export default function LandingPage() {
             your own pace. For advice on beautiful routes, get in contact and check out our Instagram page.
           </p>
           
-            <a href="https://instagram.com/YOUR_HANDLE_HERE"
+            <a href="https://instagram.com/voltaki_bikes/"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 mt-6 border border-orange-500 text-orange-500 hover:bg-orange-500 hover:text-black transition-colors px-5 py-2.5 rounded-full text-sm font-semibold"
